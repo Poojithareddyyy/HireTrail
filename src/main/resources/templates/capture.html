@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <header class="page-heading"><div><h1>Quick capture</h1><p>Turn a recruitment email or job description into application details you can review.</p></div></header>
+  <div class="split-grid">
+    <section class="card panel"><header class="panel-heading"><div><h2>Original text</h2><p>Paste a message or job description.</p></div></header>
+      <form id="capture-preview" class="stack"><label><span class="sr-only">Recruitment text</span><textarea name="text" rows="12" required maxlength="20000" placeholder="Shortlisted for Java Developer at Acme. Technical interview on 15 December 2026 at 11:00 AM."></textarea></label><div class="cluster"><button class="button primary" type="submit"><svg class="icon"><use href="#i-bolt"/></svg>Preview details</button><button class="button subtle" type="button" id="capture-example">Use example</button></div></form>
+    </section>
+    <section class="card panel"><header class="panel-heading"><div><h2>Review before saving</h2><p>Check extracted values and fill in missing details.</p></div></header><div id="page-error" class="notice error" role="alert" hidden></div><div id="capture-review" aria-live="polite"></div></section>
+  </div>
+</main>
+</html>

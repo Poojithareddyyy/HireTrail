@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <header class="page-heading"><div><h1>Applications</h1><p>Track each role, from your first application to the outcome.</p></div><div class="cluster"><a class="button ghost" href="/applications/import"><svg class="icon"><use href="#i-upload"/></svg>Import CSV</a><a class="button primary" href="/applications/new"><svg class="icon"><use href="#i-plus"/></svg>Add application</a></div></header>
+  <form id="application-filters" class="filter-bar card">
+    <label class="filter-search">Search<input type="search" name="q" maxlength="150" placeholder="Company or role"></label>
+    <label>Stage<select name="status" data-options="stages" data-empty="All stages"></select></label>
+    <label>Source<select name="source" data-options="sources" data-empty="All sources"></select></label>
+    <label>Applied from<input type="date" name="from"></label><label>Applied to<input type="date" name="to"></label>
+    <label>Sort by<select name="sort"><option value="updated">Recently updated</option><option value="applied">Applied date</option></select></label>
+    <label>History<select name="metric"><option value="">All applications</option><option value="shortlisted">Ever shortlisted</option><option value="interviewed">Completed interview</option><option value="offers">Offers received</option></select></label>
+    <button type="submit" class="button primary">Apply filters</button><button type="reset" class="button subtle">Clear</button>
+  </form>
+  <div id="page-error" class="notice error" role="alert" hidden></div>
+  <section class="card table-card">
+    <header class="panel-heading panel-padding"><div><h2>Application tracker</h2><p id="application-count" th:text="${result.totalElements + ' applications'}">0 applications</p></div>
+      <div class="segmented" aria-label="Application layout"><button type="button" id="list-view" aria-pressed="true"><svg class="icon"><use href="#i-list"/></svg>List</button><button type="button" id="board-view" aria-pressed="false"><svg class="icon"><use href="#i-board"/></svg>Board</button></div>
+    </header>
+    <div id="application-results" aria-live="polite">
+      <div class="table-scroll" th:unless="${result.content.isEmpty()}"><table><thead><tr><th>Company / Role</th><th>Source</th><th>Applied</th><th>Current stage</th><th>Next action</th></tr></thead><tbody>
+        <tr th:each="item : ${result.content}"><td><a th:href="@{/applications/{id}(id=${item.id})}" th:text="${item.company + ' · ' + item.role}"></a></td>
+          <td th:text="${item.source}"></td><td th:text="${item.appliedDate}"></td><td th:text="${item.status}"></td><td th:text="${item.followUpDate ?: '—'}"></td></tr>
+      </tbody></table></div>
+    </div><div id="pagination" class="pagination"></div>
+  </section>
+</main>
+</html>

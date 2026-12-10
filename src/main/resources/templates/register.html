@@ -1,0 +1,13 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{auth :: auth('Create account',~{::section})}">
+<section>
+  <h1>Create your account</h1><p class="muted">Set up your private career workspace.</p>
+  <p class="notice error" role="alert" th:if="${message}" th:text="${message}"></p>
+  <form method="post" action="/register" class="auth-form"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+    <label>Full name<input type="text" name="name" autocomplete="name" maxlength="100" required th:value="${form.name}"><small class="danger-text" th:text="${fields['name']}"></small></label>
+    <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required th:value="${form.email}" placeholder="you@example.com"><small class="danger-text" th:text="${fields['email']}"></small></label>
+    <label>Password<input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" required><small>Use at least 8 characters.</small><small class="danger-text" th:text="${fields['password']}"></small></label>
+    <button type="submit" class="button primary">Create account <svg class="icon"><use href="#i-arrow"/></svg></button>
+  </form>
+  <p class="auth-switch">Already have an account? <a href="/login">Sign in</a></p>
+</section>
+</html>

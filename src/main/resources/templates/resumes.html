@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <header class="page-heading"><div><h1>Resumes</h1><p>See which resume version you used for each application.</p></div><button type="button" class="button primary" id="upload-resume"><svg class="icon"><use href="#i-upload"/></svg>Upload resume</button></header>
+  <div id="page-error" class="notice error" role="alert" hidden></div><div id="resume-list" aria-live="polite"></div>
+</main>
+</html>

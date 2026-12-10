@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <header class="page-heading"><div><h1>Knowledge bank</h1><p>Revisit questions, answers and feedback from your interviews.</p></div><a class="button ghost" href="/interviews?view=COMPLETED"><svg class="icon"><use href="#i-calendar"/></svg>Completed interviews</a></header>
+  <form id="knowledge-filters" class="card filter-bar"><label class="filter-search">Search<input name="q" type="search" maxlength="150" placeholder="Company, role or topic"></label>
+    <label>Topic<input name="topic" type="text" maxlength="120" placeholder="e.g. Java"></label><label>Interview<select name="interviewId"></select></label>
+    <button class="button primary" type="submit">Search</button><button class="button subtle" type="reset">Clear</button>
+  </form>
+  <div id="page-error" class="notice error" role="alert" hidden></div>
+  <section class="card panel"><header class="panel-heading"><div><h2>Saved questions</h2><p>Most recent first</p></div></header><div id="questions" aria-live="polite"></div></section>
+  <section class="card panel spaced"><header class="panel-heading"><div><h2>Improvement topics</h2><p>Tags added to your saved questions</p></div></header><div id="skill-gaps"></div></section>
+</main>
+</html>

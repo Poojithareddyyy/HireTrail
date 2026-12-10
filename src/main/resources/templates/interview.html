@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <a class="back-link" href="/interviews"><svg class="icon"><use href="#i-left"/></svg>Interviews</a>
+  <header class="page-heading"><div><div id="round-badge"></div><h1 th:text="${title}">Interview round</h1><p id="round-subtitle"></p></div><div class="cluster" id="round-controls"></div></header>
+  <div id="page-error" class="notice error" role="alert" hidden></div>
+  <div class="split-grid">
+    <section class="card panel"><header class="panel-heading"><div><h2>Interview details</h2></div><button type="button" id="edit-interview" class="button ghost"><svg class="icon"><use href="#i-edit"/></svg>Edit details</button></header><div id="round-details"></div></section>
+    <section class="card panel"><header class="panel-heading"><div><h2>Questions &amp; takeaways</h2><p>Saved to your knowledge bank</p></div><button type="button" id="add-question" class="button ghost"><svg class="icon"><use href="#i-plus"/></svg>Add question</button></header><div id="round-questions"></div></section>
+  </div>
+</main>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <header class="page-heading"><div><h1>Interviews</h1><p>See your upcoming rounds and keep preparation in one place.</p></div><button type="button" class="button primary" id="add-interview"><svg class="icon"><use href="#i-plus"/></svg>Schedule interview</button></header>
+  <div id="page-error" class="notice error" role="alert" hidden></div>
+  <div class="split-grid">
+    <section class="card panel"><header class="panel-heading"><div><h2>Interview rounds</h2><p id="interview-zone"></p></div>
+      <label class="compact-field"><span class="sr-only">Interview state</span><select id="interview-filter"><option value="all">All rounds</option><option value="upcoming">Upcoming</option><option value="review">Needs review</option><option value="COMPLETED">Completed</option><option value="CANCELLED">Cancelled</option></select></label>
+    </header><div id="interview-list" aria-live="polite"></div></section>
+    <section class="card panel"><header class="panel-heading"><div><h2 id="calendar-title">Calendar</h2><p>Select a marked date to see its rounds.</p></div>
+      <div class="cluster"><button class="icon-button" type="button" id="calendar-prev" aria-label="Previous month"><svg class="icon"><use href="#i-left"/></svg></button><button class="icon-button" type="button" id="calendar-next" aria-label="Next month"><svg class="icon"><use href="#i-right"/></svg></button></div>
+    </header><div id="calendar"></div><div id="calendar-selection" aria-live="polite"></div></section>
+  </div>
+</main>
+</html>

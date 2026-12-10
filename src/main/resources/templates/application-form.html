@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <a class="back-link" href="/applications"><svg class="icon"><use href="#i-left"/></svg>Applications</a>
+  <header class="page-heading"><div><h1 th:text="${title}">New application</h1><p>Record the role, the resume you used and your next step.</p></div></header>
+  <form class="card panel form-panel" id="application-form">
+    <div class="panel-heading"><div><h2>Role details</h2><p>Company, role, applied date and source are required.</p></div></div>
+    <div class="form-grid" id="application-fields"></div>
+    <div id="page-error" class="notice error" role="alert" hidden></div>
+    <div id="duplicate" class="notice warning" hidden><p>A matching company, role and date is already in your tracker.</p><label class="checkbox"><input type="checkbox" name="allowDuplicate">Save this as a separate application</label></div>
+    <div class="form-actions"><a class="button ghost" href="/applications" id="application-cancel">Cancel</a><button class="button primary" type="submit">Save application</button></div>
+  </form>
+</main>
+</html>

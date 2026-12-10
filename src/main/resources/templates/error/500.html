@@ -1,0 +1,4 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HireTrail</title><link rel="stylesheet" href="/css/app.css"></head>
+<body class="public"><main class="error-page card panel"><div th:replace="~{icons :: sprite}"></div><a class="brand" href="/"><span><svg class="icon"><use href="#i-trail"/></svg></span>HireTrail</a>
+<h1 th:text="${errorStatus ?: status ?: 'Error'}">Error</h1><p th:text="${errorMessage ?: 'The page could not be loaded. Please try again.'}"></p><a class="button primary" href="/dashboard">Back to dashboard</a></main></body></html>

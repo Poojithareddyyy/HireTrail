@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <header class="page-heading"><div><h1>Profile</h1><p>Manage your name, time zone and weekly target.</p></div></header>
+  <section class="card panel form-panel">
+    <header class="panel-heading"><div><h2>Account preferences</h2><p>Your time zone determines when interviews and follow-ups appear.</p></div></header>
+    <form id="profile-form"><div class="form-grid" id="profile-fields"></div><div id="page-error" class="notice error" role="alert" hidden></div><div class="form-actions"><button type="submit" class="button primary">Save preferences</button></div></form>
+  </section>
+</main>
+</html>

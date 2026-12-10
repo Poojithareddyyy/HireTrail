@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <header class="page-heading"><div><h1>Action center</h1><p>See which applications need a follow-up or a status review.</p></div></header>
+  <div id="page-error" class="notice error" role="alert" hidden></div>
+  <div class="split-grid">
+    <div class="stack">
+      <section class="card panel"><header class="panel-heading"><div><h2>Follow-ups</h2><p>Open reminders for active applications</p></div></header><div id="follow-ups"></div></section>
+      <section class="card panel"><header class="panel-heading"><div><h2>Stage review</h2><p>Active applications with no status change for 7, 15 or 30 days</p></div></header><div id="stagnant"></div></section>
+    </div>
+    <div class="stack">
+      <section class="card panel"><header class="panel-heading"><div><h2>Weekly goal</h2><p>Applications submitted this calendar week</p></div><a class="text-link" href="/profile">Edit goal <svg class="icon"><use href="#i-arrow"/></svg></a></header><div id="weekly-goal"></div></section>
+      <section class="card panel"><header class="panel-heading"><div><h2>Upcoming interviews</h2><p>Scheduled rounds in your profile time zone</p></div></header><div id="action-interviews"></div></section>
+    </div>
+  </div>
+</main>
+</html>

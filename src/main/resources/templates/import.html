@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <a class="back-link" href="/applications"><svg class="icon"><use href="#i-left"/></svg>Applications</a>
+  <header class="page-heading"><div><h1>Import applications</h1><p>Preview CSV rows, then select the applications you want to save.</p></div><a class="button ghost" href="/example-applications.csv" download><svg class="icon"><use href="#i-download"/></svg>Download example CSV</a></header>
+  <div class="stack">
+    <section class="card panel"><header class="panel-heading"><div><h2>Choose a CSV</h2><p>Required headers are company, role, source and applied_date. Use YYYY-MM-DD for dates.</p></div></header>
+      <form id="csv-form" class="stack">
+        <label>CSV file <input type="file" accept=".csv,text/csv" name="file" required><small>Up to 100 rows and 256 KB</small></label>
+        <div class="cluster"><button type="submit" class="button primary">Preview rows</button></div>
+      </form>
+    </section>
+    <div id="page-error" class="notice error" role="alert" hidden></div>
+    <section class="card panel"><header class="panel-heading"><div><h2>Import preview</h2><p>Duplicate rows require explicit selection.</p></div></header><div id="csv-preview" aria-live="polite"></div></section>
+  </div>
+</main>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <a class="back-link" href="/applications"><svg class="icon"><use href="#i-left"/></svg>Applications</a>
+  <header class="page-heading"><div><div id="application-badge"></div><h1 th:text="${trackedApplication.role}">Application</h1><p th:text="${trackedApplication.company}"></p></div>
+    <div class="cluster"><a class="button ghost" th:href="@{/applications/{id}/edit(id=${trackedApplication.id})}"><svg class="icon"><use href="#i-edit"/></svg>Edit</a><button class="button ghost danger-text" id="delete-application" type="button"><svg class="icon"><use href="#i-trash"/></svg>Delete</button></div>
+  </header>
+  <p id="page-error" class="notice error" role="alert" hidden></p>
+  <div class="split-grid">
+    <div class="stack">
+      <section class="card panel"><header class="panel-heading"><div><h2>Stage checklist</h2><p>Select a stage to record a change.</p></div></header><div id="stages"></div></section>
+      <section class="card panel"><header class="panel-heading"><div><h2>Application details</h2></div></header><div id="application-meta"></div></section>
+      <section class="card panel"><header class="panel-heading"><div><h2>Interview rounds</h2></div><button type="button" class="button ghost" id="add-interview"><svg class="icon"><use href="#i-plus"/></svg>Add round</button></header><div id="application-rounds"></div></section>
+    </div>
+    <div class="stack">
+      <section class="card panel"><header class="panel-heading"><div><h2>Follow-up</h2></div></header><div id="application-follow-up"></div></section>
+      <section class="card panel"><header class="panel-heading"><div><h2>Status history</h2><p>Recorded changes in chronological order</p></div></header><div id="history"></div></section>
+    </div>
+  </div>
+</main>
+</html>

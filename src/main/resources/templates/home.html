@@ -1,0 +1,31 @@
+<!doctype html><html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HireTrail · Personal career workspace</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/app.css"></head>
+<body class="public">
+<div th:replace="~{icons :: sprite}"></div>
+<header class="public-header"><a class="brand" href="/"><span><svg class="icon"><use href="#i-trail"/></svg></span>HireTrail</a>
+<nav aria-label="Account access" class="cluster"><a class="button ghost" href="/login" th:unless="${signedIn}">Sign in</a><a class="button primary" href="/register" th:unless="${signedIn}">Create account</a><a class="button primary" href="/dashboard" th:if="${signedIn}">Open dashboard</a></nav></header>
+<main class="public-main">
+  <section class="landing-hero">
+    <div class="landing-text"><span class="landing-label"><svg class="icon"><use href="#i-target"/></svg>Personal career workspace</span>
+      <h1>See your progress.<br><em>Shape your future.</em></h1>
+      <p>Track every application, prepare for interviews, and know when to follow up. Keep your job search in one private workspace.</p>
+      <div class="cluster"><a class="button primary" th:href="${signedIn ? '/dashboard' : '/register'}">Start tracking <svg class="icon"><use href="#i-arrow"/></svg></a><a class="button ghost" href="#features">Explore features</a></div>
+    </div>
+    <div class="landing-visual" aria-label="Illustration of the HireTrail application pipeline">
+      <div class="visual-card"><div class="visual-head"><span class="metric-icon teal"><svg class="icon"><use href="#i-chart"/></svg></span><div><strong>Application pipeline</strong><small>Illustrative preview</small></div></div>
+        <div class="visual-row"><span class="stage-mark blue"></span><div>Applied<div class="visual-track"><i class="blue" style="width:90%"></i></div></div></div>
+        <div class="visual-row"><span class="stage-mark teal"></span><div>Shortlisted<div class="visual-track"><i class="teal" style="width:66%"></i></div></div></div>
+        <div class="visual-row"><span class="stage-mark violet"></span><div>Interview<div class="visual-track"><i class="violet" style="width:46%"></i></div></div></div>
+        <div class="visual-row"><span class="stage-mark amber"></span><div>Offer received<div class="visual-track"><i class="amber" style="width:28%"></i></div></div></div>
+      </div>
+      <div class="visual-reminder"><span class="metric-icon teal"><svg class="icon"><use href="#i-calendar"/></svg></span><div><strong>Upcoming interview</strong><small>Preparation notes ready</small></div></div>
+    </div>
+  </section>
+  <section id="features" class="landing-features" aria-label="HireTrail features">
+    <article class="card panel"><span class="metric-icon blue"><svg class="icon"><use href="#i-applications"/></svg></span><h2>Stay on top of every role</h2><p>Record stage changes, follow-ups and the exact resume you submitted.</p></article>
+    <article class="card panel"><span class="metric-icon violet"><svg class="icon"><use href="#i-book"/></svg></span><h2>Prepare with your own notes</h2><p>Schedule rounds and build a searchable library of interview questions.</p></article>
+    <article class="card panel"><span class="metric-icon teal"><svg class="icon"><use href="#i-chart"/></svg></span><h2>Understand your outcomes</h2><p>See shortlist rates, source performance and weekly activity from your records.</p></article>
+  </section>
+</main>
+<footer class="public-footer"><span>HireTrail</span><span>See your progress. Shape your future.</span></footer>
+</body></html>

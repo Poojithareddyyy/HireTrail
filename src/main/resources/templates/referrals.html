@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <header class="page-heading"><div><h1>Referrals</h1><p>Keep track of referral contacts, conversations and follow-up dates.</p></div><button type="button" class="button primary" id="add-referral"><svg class="icon"><use href="#i-plus"/></svg>Add referral</button></header>
+  <div id="page-error" class="notice error" role="alert" hidden></div>
+  <div id="referral-list" aria-live="polite"></div>
+</main>
+</html>

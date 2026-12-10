@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::main/content()})}">
+<main>
+  <section class="dashboard-hero">
+    <div class="hero-copy">
+      <p class="hero-date"><svg class="icon"><use href="#i-calendar"/></svg><span th:text="${#temporals.format(today, 'EEEE, MMMM d')}">Career workspace</span></p>
+      <h1 th:text="${'Welcome, ' + #strings.arraySplit(user.name,' ')[0]}">Welcome</h1>
+      <p>See your progress and decide what to do next.</p>
+      <a class="button hero-button" href="/quick-capture"><svg class="icon"><use href="#i-bolt"/></svg>Quick capture<svg class="icon trailing"><use href="#i-arrow"/></svg></a>
+    </div>
+    <svg aria-hidden="true" class="hero-art" viewBox="0 0 525 245" fill="none">
+      <defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0v25" stroke="#b0ede1" stroke-opacity=".11"/></pattern>
+        <linearGradient id="trail-fill" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#5dddc2" stop-opacity=".23"/><stop offset="1" stop-color="#5dddc2" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 0h525v245H0Z" fill="url(#grid)"/>
+      <path d="M8 228 85 174 139 192 213 126 277 143 354 74 411 96 498 24v221H8Z" fill="url(#trail-fill)"/>
+      <path d="M8 228 85 174 139 192 213 126 277 143 354 74 411 96 498 24" stroke="#70edcf" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M9 244 87 204 139 213 214 162 278 171 354 121 413 133 507 72" stroke="#aaf2e0" stroke-opacity=".25" stroke-dasharray="5 6"/>
+      <g fill="#10394a" stroke="#88f4d9" stroke-width="2"><circle cx="85" cy="174" r="4"/><circle cx="213" cy="126" r="4"/><circle cx="354" cy="74" r="5"/><circle cx="498" cy="24" r="5"/></g>
+      <g fill="none" stroke="#8bf2da" stroke-opacity=".28"><circle cx="354" cy="74" r="12"/><circle cx="354" cy="74" r="22"/><circle cx="498" cy="24" r="12"/></g>
+    </svg>
+  </section>
+  <div class="section-heading overview-heading">
+    <div><h2>Search overview</h2><p>Your applications and interview activity.</p></div>
+    <button class="button ghost" type="button" id="filter-toggle" aria-expanded="false" aria-controls="cohort-filters"><svg class="icon"><use href="#i-filter"/></svg>Filters</button>
+  </div>
+  <form class="filter-bar card" id="cohort-filters" hidden>
+    <label>Applied from<input type="date" name="from"></label><label>Applied to<input type="date" name="to"></label>
+    <label>Source<select name="source" data-options="sources" data-empty="All sources"></select></label>
+    <button class="button primary" type="submit">Apply filters</button><button class="button subtle" type="reset">Clear</button>
+  </form>
+  <div id="page-error" class="notice error" role="alert" hidden></div>
+  <section class="metric-grid" id="metrics" aria-label="Application statistics" aria-live="polite">
+    <a class="metric-card" href="/applications"><span class="metric-label">Total applications</span><strong th:text="${summary.total}">0</strong></a>
+    <a class="metric-card" href="/applications?metric=shortlisted"><span class="metric-label">Ever shortlisted</span><strong th:text="${summary.everShortlisted}">0</strong></a>
+    <a class="metric-card" href="/interviews?view=upcoming"><span class="metric-label">Upcoming interviews</span><strong th:text="${summary.upcomingCount}">0</strong></a>
+    <a class="metric-card" href="/applications?metric=offers"><span class="metric-label">Offers received</span><strong th:text="${summary.offersReceived}">0</strong></a>
+    <a class="metric-card" href="/applications?status=REJECTED"><span class="metric-label">Currently rejected</span><strong th:text="${summary.rejected}">0</strong></a>
+    <a class="metric-card" href="/analytics"><span class="metric-label">Shortlist rate</span><strong th:text="${summary.rates.shortlist + '%'}">0%</strong></a>
+  </section>
+  <div class="dashboard-grid">
+    <section class="card panel"><header class="panel-heading"><div><h2>Current pipeline</h2><p>Applications by current stage</p></div><a class="text-link" href="/applications">View all <svg class="icon"><use href="#i-arrow"/></svg></a></header><div id="pipeline" class="pipeline"></div></section>
+    <section class="card panel"><header class="panel-heading"><div><h2>Today's action center</h2><p>Follow-ups and interviews to act on</p></div><a class="text-link" href="/action-center">View all <svg class="icon"><use href="#i-arrow"/></svg></a></header><div id="dashboard-actions"></div></section>
+    <section class="card panel"><header class="panel-heading"><div><h2>Recent applications</h2><p>Last five updates in this view</p></div><a class="text-link" href="/applications">View all <svg class="icon"><use href="#i-arrow"/></svg></a></header><div id="recent"></div></section>
+    <section class="card panel"><header class="panel-heading"><div><h2>Upcoming interviews</h2><p>Next five scheduled rounds across all applications</p></div><a class="text-link" href="/interviews?view=upcoming">View all <svg class="icon"><use href="#i-arrow"/></svg></a></header><div id="upcoming"><p th:each="round : ${upcomingInterviews}" th:text="${round.company + ' · ' + round.roundName}"></p></div></section>
+  </div>
+</main>
+</html>
