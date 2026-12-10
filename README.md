@@ -2,6 +2,8 @@
 
 HireTrail is a private workspace for job seekers. Record applications, update stages, schedule interviews, save interview questions, link resume versions and review the results of your job search.
 
+Live Demo : https://hiretrail-t6n7.onrender.com
+
 Use Java 21, the included Maven 3.9.11 wrapper and MySQL 8. Spring Boot 3.5.16 runs the application with embedded Tomcat. The UI uses Thymeleaf, HTML, CSS, inline SVG and vanilla JavaScript. All fonts and UI assets ship with the project.
 
 ## Quick start
